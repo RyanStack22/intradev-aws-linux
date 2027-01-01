@@ -6,29 +6,8 @@ I used one internet-facing gateway for HTTPS traffic and a separate NetBird acce
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    B[Web browser] -->|HTTPS| C
-    D[Approved device] -->|VPN| N
-    subgraph VPC[AWS VPC]
-      subgraph P[Gateway · PORTAIL]
-        C[Caddy]
-        N[NetBird routing peer]
-      end
-      C -->|Public site| W[WEB01 · Nginx]
-      C -->|Authorized requests| Q[WEB02 · Python]
-      C -->|Access check| A
-      C -->|Application traffic| F
-      subgraph S[APPS01 · Docker Compose]
-        A[Authentik]
-        F[Forgejo]
-        K[BookStack and Nextcloud]
-      end
-      C --> K
-      F -->|Issue attachments| G[VM_S3 · Garage]
-      N -.->|Policy permits SSH| R[Private host interfaces]
-    end
-```
+<img width="2000" height="1676" alt="intradev-architecture" src="https://github.com/user-attachments/assets/4dfcb1bf-4ede-4ec7-963c-d3894f0909cb" />
+
 
 Cloudflare DNS pointed the web hostnames at the gateway's Elastic IP. The dashed path represents access to the existing hosts. SSH to the gateway itself used its NetBird address.
 
