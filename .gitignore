@@ -1,0 +1,9 @@
+# Only publish reviewed documentation and examples.
+*
+!/.gitignore
+!/README.md
+!/docs/
+!/docs/*.md
+!/examples/
+!/examples/README.md
+!/examples/*.example
